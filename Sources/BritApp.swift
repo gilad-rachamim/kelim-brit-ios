@@ -74,6 +74,7 @@ struct PathView: View {
                             birth = $0.timeIntervalSinceReferenceDate
                             chosen = true
                         }), in: ...Date(), displayedComponents: .date)
+                        .lineLimit(1).minimumScaleFactor(0.5)
                         .environment(\.calendar, BritDate.gregorian)
                         .environment(\.timeZone, BritDate.gregorian.timeZone)
                         ForEach(BirthTime.allCases) { t in
@@ -82,7 +83,7 @@ struct PathView: View {
                         Toggle("נולד בניתוח קיסרי", isOn: $cesarean).accessibilityIdentifier("cesarean")
                         if !chosen {
                             Button { birth = Date().timeIntervalSinceReferenceDate; chosen = true } label: {
-                                Text("לחשב את יום הברית").bold().frame(maxWidth: .infinity, minHeight: 40)
+                                Text("לחשב את יום הברית").bold().frame(maxWidth: .infinity, minHeight: 40).foregroundStyle(.white)
                             }
                             .buttonStyle(.borderedProminent)
                             .accessibilityIdentifier("compute")
@@ -148,7 +149,7 @@ struct PathView: View {
                 .accessibilityIdentifier("britDate")
             Text(BritDate.civilText(result.date)).font(.title3)
             ForEach(result.notes, id: \.self) { Text($0).font(.callout).multilineTextAlignment(.center) }
-            Button { calendar = true } label: { Label("להוסיף ליומן", systemImage: "calendar.badge.plus") }
+            Button { calendar = true } label: { Label("להוסיף ליומן", systemImage: "calendar.badge.plus").foregroundStyle(.white) }
                 .buttonStyle(.borderedProminent)
             Button { remind() } label: { Label("להזכיר לי יום לפני", systemImage: "bell") }
             if !reminder.isEmpty { Text(reminder).font(.footnote) }
@@ -288,7 +289,7 @@ struct GuideView: View {
                 .font(.title3.bold())
                 Text("תזכורת נקבעת רק אם תבקשו.")
                 Button(action: finish) {
-                    Text("מתחילים").font(.title3.bold()).frame(maxWidth: .infinity, minHeight: 48)
+                    Text("מתחילים").font(.title3.bold()).frame(maxWidth: .infinity, minHeight: 48).foregroundStyle(.white)
                 }
                 .buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("guideDone")
